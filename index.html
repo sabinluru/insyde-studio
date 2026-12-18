@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INSYDE STUDIO | Your Space. Your Style.</title>
+<meta name="description" content="Thoughtfully designed spaces, shaped around the way you live. Visit INSYDE STUDIO online, on Instagram, or on Google Maps.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="INSYDE STUDIO">
+<meta property="og:description" content="Your space. Your style. Thoughtfully designed spaces, shaped around the way you live.">
+<meta property="og:image" content="assets/insyde-studio-logo.png">
+<link rel="icon" type="image/png" href="assets/insyde-studio-logo.png">
+<link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Montserrat";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/montserrat-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:500;font-style:normal;font-display:swap;src:url("assets/fonts/montserrat-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-style:normal;font-display:swap;src:url("assets/fonts/montserrat-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:700;font-style:normal;font-display:swap;src:url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2")}
+
+:root{
+  --black:#000000;
+  --surface:#111111;
+  --gold:#FCB856;
+  --gold-line:rgba(252,184,86,.35);
+  --gold-soft:rgba(252,184,86,.08);
+  --white:#FFFFFF;
+  --white-dim:rgba(255,255,255,.68);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--black)}
+body{
+  font-family:"Montserrat",sans-serif;font-weight:400;
+  background:var(--black);color:var(--white);
+  min-height:100vh;min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  width:100%;max-width:520px;margin:0 auto;
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:clamp(20px,5vw,40px) 20px max(28px,env(safe-area-inset-bottom));
+  padding-top:max(clamp(20px,5vw,40px),env(safe-area-inset-top));
+}
+.logo{display:block;width:min(100%,340px);height:auto;aspect-ratio:1/1}
+.intro{text-align:center;margin:clamp(22px,5vw,34px) 0 clamp(26px,6vw,40px)}
+.intro h1{
+  font-weight:600;font-size:clamp(1.05rem,4.6vw,1.3rem);
+  letter-spacing:.22em;line-height:1.4;color:var(--white);
+}
+.intro .rule{display:block;width:44px;height:1px;background:var(--gold);margin:16px auto}
+.intro p{
+  font-weight:400;font-size:clamp(.9rem,3.8vw,1rem);line-height:1.65;
+  color:var(--white-dim);max-width:30ch;margin:0 auto;
+}
+.links{width:100%;display:grid;gap:14px;list-style:none}
+.card{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;
+  min-height:96px;padding:18px 18px 18px 20px;
+  background:var(--surface);color:inherit;text-decoration:none;
+  border:1px solid var(--gold-line);border-radius:4px;
+  position:relative;overflow:hidden;
+  transition:border-color .25s ease,background-color .25s ease,transform .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--gold);transform:scaleY(0);transform-origin:center;
+  transition:transform .3s ease;
+}
+.icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  border:1px solid var(--gold-line);border-radius:50%;color:var(--gold);
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.num{display:block;font-weight:500;font-size:.72rem;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.title{display:block;font-weight:700;font-size:clamp(.86rem,3.7vw,.98rem);letter-spacing:.1em;line-height:1.3}
+.desc{display:block;font-weight:400;font-size:.84rem;line-height:1.5;color:var(--white-dim);margin-top:5px}
+.chev{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+
+@media (hover:hover){
+  .card:hover{border-color:var(--gold);background:#161616}
+  .card:hover::before{transform:scaleY(1)}
+  .card:hover .icon{background:var(--gold);color:#000;border-color:var(--gold)}
+  .card:hover .chev{transform:translateX(4px)}
+}
+.card:active,.card.is-pressed{transform:scale(.985);border-color:var(--gold);background:var(--gold-soft)}
+.card:active::before,.card.is-pressed::before{transform:scaleY(1)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.foot{margin-top:auto;padding-top:34px;font-weight:500;font-size:.72rem;letter-spacing:.14em;color:rgba(255,255,255,.45);text-align:center}
+
+@media (min-width:768px){
+  .page{max-width:560px;justify-content:center}
+  .card{min-height:104px;padding:22px 24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <img class="logo" src="assets/insyde-studio-logo.png" alt="INSYDE STUDIO" width="626" height="626">
+
+  <header class="intro">
+    <h1>YOUR SPACE. YOUR STYLE.</h1>
+    <span class="rule" aria-hidden="true"></span>
+    <p>Thoughtfully designed spaces, shaped around the way you live.</p>
+  </header>
+
+  <ul class="links">
+    <li>
+      <a class="card" href="https://insydestudio.com" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+        </span>
+        <span class="text">
+          <span class="num">01</span>
+          <span class="title">VISIT OUR WEBSITE</span>
+          <span class="desc">Explore our work and services.</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://www.instagram.com/insyde_studio/" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        </span>
+        <span class="text">
+          <span class="num">02</span>
+          <span class="title">FOLLOW US ON INSTAGRAM</span>
+          <span class="desc">Stay inspired with our latest projects.</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://maps.app.goo.gl/9SPHJdoaqFregpy29" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        </span>
+        <span class="text">
+          <span class="num">03</span>
+          <span class="title">FIND US ON GOOGLE MAPS</span>
+          <span class="desc">Visit our studio and get directions.</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <footer class="foot">&copy; <span id="year">2026</span> INSYDE STUDIO</footer>
+</main>
+<script>
+// Footer year + touch press feedback (works on iOS Safari where :active needs a touch listener)
+document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelectorAll('.card').forEach(function (card) {
+  var on = function () { card.classList.add('is-pressed'); };
+  var off = function () { card.classList.remove('is-pressed'); };
+  card.addEventListener('touchstart', on, { passive: true });
+  ['touchend', 'touchcancel', 'pointerleave'].forEach(function (e) { card.addEventListener(e, off); });
+});
+</script>
+</body>
+</html>
